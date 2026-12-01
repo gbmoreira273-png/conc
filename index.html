@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoPrime | Concessionária</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Biblioteca oficial do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <h1>Auto<span>Prime</span></h1>
+            <p>Seu próximo carro está aqui.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h2>Estoque de Veículos</h2>
+            <p>Encontre o veículo ideal para você.</p>
+        </section>
+
+        <!-- Formulário CRUD -->
+        <section class="form-section">
+
+            <h2 id="form-title">Cadastrar Veículo</h2>
+
+            <form id="vehicle-form">
+
+                <input type="hidden" id="vehicle-id">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="marca">Marca</label>
+                        <input type="text" id="marca" required
+                            placeholder="Ex: Toyota">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modelo">Modelo</label>
+                        <input type="text" id="modelo" required
+                            placeholder="Ex: Corolla">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ano">Ano</label>
+                        <input type="number" id="ano" required
+                            min="1900" max="2100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quilometragem">Quilometragem</label>
+                        <input type="number" id="quilometragem"
+                            required min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preco">Preço (R$)</label>
+                        <input type="number" id="preco" required
+                            min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagem">URL da imagem</label>
+                        <input type="url" id="imagem"
+                            placeholder="https://...">
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="save-button">
+                        Cadastrar Veículo
+                    </button>
+
+                    <button type="button" id="cancel-button"
+                        class="btn-cancel hidden">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Busca -->
+        <section class="search-section">
+            <input
+                type="text"
+                id="search"
+                placeholder="Buscar por marca ou modelo..."
+            >
+        </section>
+
+        <!-- Estoque -->
+        <section class="stock-section">
+
+            <div class="stock-header">
+                <h2>Veículos disponíveis</h2>
+                <span id="vehicle-count">0 veículos</span>
+            </div>
+
+            <div id="vehicle-list" class="vehicle-grid">
+                <p>Carregando veículos...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 AutoPrime - Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
